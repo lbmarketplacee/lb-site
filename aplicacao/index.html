@@ -181,7 +181,7 @@ input:focus{border-color:var(--ouro)}
   function finalizar(){if(feito)return;feito=true;var id='lead_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
     var ini=iniciante();
     try{fbq('trackCustom',ini?'LeadIniciante':'LeadPerfil',{faturamento:d.faturamento},{eventID:id+'_c'});if(!ini)fbq('track','Lead',{content_name:'Sessão estratégica LB'},{eventID:id})}catch(e){}
-    enviar({nome:d.nome,email:d.email,whatsapp:d.whatsapp,tipoNegocio:d.tipoNegocio,canalVendas:d.canalVendas,vendeMarketplace:d.vendeMarketplace,faturamento:d.faturamento,perfilForm:ini?'iniciante':'perfil'}).catch(function(){});
+    enviar({pixelEventId:ini?'':id,nome:d.nome,email:d.email,whatsapp:d.whatsapp,tipoNegocio:d.tipoNegocio,canalVendas:d.canalVendas,vendeMarketplace:d.vendeMarketplace,faturamento:d.faturamento,perfilForm:ini?'iniciante':'perfil'}).catch(function(){});
     if(ini){ir(9);return}
     agenda()}
   function agenda(){
