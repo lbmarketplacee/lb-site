@@ -48,7 +48,8 @@ input:focus{border-color:var(--ouro)}
 .op.sel .ck{background:var(--ouro);border-color:var(--ouro)}
 .erro{color:var(--erro);font-size:14px;margin-top:8px;min-height:18px}
 .volta{background:none;border:0;color:var(--sub);font-family:inherit;font-size:14px;cursor:pointer;padding:6px 0;margin-bottom:6px}
-.agenda{margin-top:18px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.passos3{margin:6px 0 4px;padding:0;list-style:none;counter-reset:n;display:grid;gap:8px}.passos3 li{counter-increment:n;display:flex;align-items:center;gap:10px;color:var(--sub);font-size:15px}.passos3 li::before{content:counter(n);flex:0 0 26px;height:26px;border-radius:99px;background:var(--ouro);color:#1a1405;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}.passos3 b{color:var(--txt)}
+.agenda{margin-top:14px;box-shadow:0 0 0 2px var(--ouro);background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .agenda iframe{width:100%;height:760px;border:0;display:block}
 .mini{font-size:12.5px;color:#6f6a62;text-align:center;margin-top:22px}
 @media(min-width:700px){h1{font-size:38px}}
@@ -146,11 +147,11 @@ input:focus{border-color:var(--ouro)}
 
   <section class="passo" data-p="7">
     <span class="selo">Aplicação recebida ✓</span>
-    <h2 style="margin-top:14px">Perfeito, <span class="nm"></span>! Agora escolha o melhor dia e horário pra sua sessão estratégica gratuita.</h2>
-    <p>Antes, toque aqui e mande um <b>oi no WhatsApp</b> — é por lá que mandamos a confirmação e os detalhes da sessão 👇</p>
-    <a class="btn zap" id="zap" target="_blank" rel="noopener">Mandar oi no WhatsApp</a>
+    <h2 style="margin-top:14px">Último passo, <span class="nm"></span>: agende sua sessão gratuita 👇</h2>
+    <ol class="passos3"><li><b>Escolha o dia</b> na agenda abaixo</li><li><b>Toque no horário</b> que preferir</li><li><b>Confirme</b> seus dados e pronto</li></ol>
     <div class="agenda"><iframe id="agenda" title="Agenda da LB Marketplace" loading="lazy"></iframe></div>
-    <p class="mini">Não carregou a agenda? <a id="agendaLink" target="_blank" rel="noopener" style="color:var(--ouro)">Abrir a agenda</a></p>
+    <p class="mini" style="margin-top:12px">A agenda não carregou? <a id="agendaLink" target="_blank" rel="noopener" style="color:var(--ouro)">Abrir a agenda</a></p>
+    <p class="mini" style="margin-top:6px">Ficou com dúvida? <a id="zap" target="_blank" rel="noopener" style="color:var(--ouro)">Fale com a gente no WhatsApp</a></p>
   </section>
 </main>
 <p class="mini">LB Marketplace · Rua Itália, 35, Sala 01 – Caieiras/SP</p>
