@@ -76,7 +76,7 @@ input:focus{border-color:var(--ouro)}
   </section>
 
   <section class="passo" data-p="2">
-    <button class="volta" data-ir="1">‹ voltar</button>
+    <button class="volta" data-ir="3">‹ voltar</button>
     <h2>Obrigado, <span class="nm"></span>! Qual seu melhor e-mail?</h2>
     <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" enterkeyhint="next">
     <div class="erro" id="e2"></div>
@@ -84,7 +84,7 @@ input:focus{border-color:var(--ouro)}
   </section>
 
   <section class="passo" data-p="3">
-    <button class="volta" data-ir="2">‹ voltar</button>
+    <button class="volta" data-ir="1">‹ voltar</button>
     <h2>Qual é seu WhatsApp, <span class="nm"></span>?</h2>
     <p>É por lá que a gente confirma a sua sessão.</p>
     <input id="whats" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" enterkeyhint="next">
@@ -93,7 +93,7 @@ input:focus{border-color:var(--ouro)}
   </section>
 
   <section class="passo" data-p="10">
-    <button class="volta" data-ir="3">‹ voltar</button>
+    <button class="volta" data-ir="2">‹ voltar</button>
     <h2>O que você procura?</h2>
     <p>Escolha a opção que mais combina com você agora.</p>
     <div class="opcoes" data-campo="objetivo" data-proximo="4">
@@ -160,20 +160,23 @@ input:focus{border-color:var(--ouro)}
   var WEBHOOK='https://lb-typebot-webhook.vercel.app/api/lead';
   var AGENDA='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3qOPATNBLyzKdDQg1-SlVR33buCptWe_lHRsFaCgVwhYmIHjzjlcxupARJR7EpLH5W319lMXLV';
   var ZAP='5511927209188';
-  var TOTAL=7, d={}, ORDEM={0:0,1:1,2:2,3:3,10:4,4:5,6:6,8:7};
+  var TOTAL=7, d={}, ORDEM={0:0,1:1,3:2,2:3,10:4,4:5,6:6,8:7};
   // utm/fbclid do anúncio (fica na sessão se a pessoa recarregar)
   var q=new URLSearchParams(location.search), utm={};
   ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'].forEach(function(k){var v=q.get(k);try{if(v)sessionStorage.setItem('lb_'+k,v);else v=sessionStorage.getItem('lb_'+k)}catch(e){}if(v)utm[k]=v});
   function $(id){return document.getElementById(id)}
-  function ir(n){document.querySelectorAll('.passo').forEach(function(s){s.classList.toggle('on',String(s.dataset.p)===String(n))});$('barra').style.width=Math.round(Math.min(ORDEM[n]==null?TOTAL:ORDEM[n],TOTAL)/TOTAL*100)+'%';window.scrollTo(0,0);var inp=document.querySelector('.passo.on input');if(inp)setTimeout(function(){inp.focus()},250);document.querySelectorAll('.nm').forEach(function(e){e.textContent=d.nome||''})}
+  // 14/12/2026: conta quantas pessoas VEEM cada passo (formFunil/{dia}) pra saber onde desistem
+  var FUNIL='https://lb-typebot-webhook.vercel.app/api/funil',vistos={},fonte=/meta|facebook|fb|ig/i.test(utm.utm_source||'')?'meta':/instagram/i.test(utm.utm_source||'')?'instagram':'organico';
+  function conta(n){if(vistos[n])return;vistos[n]=1;try{var b=JSON.stringify({passo:String(n),fonte:fonte});if(!(navigator.sendBeacon&&navigator.sendBeacon(FUNIL,b)))fetch(FUNIL,{method:'POST',body:b,keepalive:true}).catch(function(){})}catch(e){}}
+  function ir(n){conta(n);document.querySelectorAll('.passo').forEach(function(s){s.classList.toggle('on',String(s.dataset.p)===String(n))});$('barra').style.width=Math.round(Math.min(ORDEM[n]==null?TOTAL:ORDEM[n],TOTAL)/TOTAL*100)+'%';window.scrollTo(0,0);var inp=document.querySelector('.passo.on input');if(inp)setTimeout(function(){inp.focus()},250);document.querySelectorAll('.nm').forEach(function(e){e.textContent=d.nome||''})}
   document.querySelectorAll('[data-ir]').forEach(function(b){b.onclick=function(){ir(b.dataset.ir)}});
   function enviar(corpo,tent){tent=tent||0;return fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},corpo,utm,{formulario:'lb-site'})),keepalive:true}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(e){if(tent<2)return new Promise(function(ok){setTimeout(ok,1200*(tent+1))}).then(function(){return enviar(corpo,tent+1)});throw e})}
   function enter(id,fn){$(id).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();fn()}})}
-  function p1(){var v=$('nome').value.trim().replace(/\s+/g,' ');if(v.length<2){$('e1').textContent='Escreve seu nome, por favor.';return}$('e1').textContent='';d.nome=v.charAt(0).toUpperCase()+v.slice(1);ir(2)}
-  function p2(){var v=$('email').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$('e2').textContent='Confere o e-mail — parece que está incompleto.';return}$('e2').textContent='';d.email=v;ir(3)}
+  function p1(){var v=$('nome').value.trim().replace(/\s+/g,' ');if(v.length<2){$('e1').textContent='Escreve seu nome, por favor.';return}$('e1').textContent='';d.nome=v.charAt(0).toUpperCase()+v.slice(1);ir(3)}
+  function p2(){var v=$('email').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$('e2').textContent='Confere o e-mail — parece que está incompleto.';return}$('e2').textContent='';d.email=v;ir(10)}
   $('whats').addEventListener('input',function(){var n=this.value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);var f=n;if(n.length>2)f='('+n.slice(0,2)+') '+n.slice(2);if(n.length>7)f='('+n.slice(0,2)+') '+n.slice(2,n.length-4)+'-'+n.slice(-4);this.value=f});
   function p3(){var n=$('whats').value.replace(/\D/g,'');if(n.length<10||n.length>11){$('e3').textContent='Coloca o número com DDD, ex.: (11) 91234-5678.';return}$('e3').textContent='';d.whatsapp='+55'+n;
-    enviar({etapa:'parcial',nome:d.nome,email:d.email,whatsapp:d.whatsapp}).catch(function(){});ir(10)}
+    enviar({etapa:'parcial',nome:d.nome,whatsapp:d.whatsapp}).catch(function(){});ir(2)}
   $('b1').onclick=p1;enter('nome',p1);$('b2').onclick=p2;enter('email',p2);$('b3').onclick=p3;enter('whats',p3);
   document.querySelectorAll('.opcoes').forEach(function(g){var varias=g.dataset.varias;g.querySelectorAll('.op').forEach(function(o){o.onclick=function(){var txt=o.textContent.trim();
     if(varias){o.classList.toggle('sel');if(txt==='Ainda não vendo'&&o.classList.contains('sel'))g.querySelectorAll('.op').forEach(function(x){if(x!==o)x.classList.remove('sel')});else if(txt!=='Ainda não vendo')g.querySelectorAll('.op').forEach(function(x){if(x.textContent.trim()==='Ainda não vendo')x.classList.remove('sel')});return}
@@ -197,6 +200,7 @@ input:focus{border-color:var(--ouro)}
     $('zap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent('Oi! Acabei de preencher o formulário da LB Marketplace. Sou '+d.nome+'.');
     $('agenda').src=AGENDA+'?gv=true';$('agendaLink').href=AGENDA;ir(7)}
   $('mesmoAssim').onclick=function(e){e.preventDefault();agenda()};
+  conta(0);
 })();
 </script>
 </body>
