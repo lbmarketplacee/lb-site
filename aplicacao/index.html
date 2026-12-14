@@ -188,11 +188,13 @@ input:focus{border-color:var(--ouro)}
   function iniciante(){return /^Até R\$ 10 mil/.test(d.faturamento||'')&&/^Ainda não/.test(d.vendeMarketplace||'')}
   // 07/12/2026 (Lincoln: "muitos leads ruins que não procuraram assessoria"): quem não quer assessoria ou não tem produto
   // sai do funil aqui (Academy/Precifica ou aviso de vaga), sem o 'Lead' do pixel — o Meta só aprende com quem procura assessoria.
+  // 14/12/2026 (Lincoln: "pode voltar"): o 'Lead' do pixel/CAPI volta pra TODO mundo que termina (o Meta tinha ~2/dia pra aprender);
+  // a separação continua: LeadPerfil/LeadIniciante/LeadFora + perfil no CRM.
   function fora(){return (d.objetivo&&!/assessoria/i.test(d.objetivo))||/^Ainda não tenho/.test(d.tipoNegocio||'')}
   function finalizar(){if(feito)return;feito=true;var id='lead_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
     var fo=fora(),ini=!fo&&iniciante(),obj=/^Ainda não tenho/.test(d.tipoNegocio||'')?'Ainda não tem produto / estoque':d.objetivo;
-    try{fbq('trackCustom',fo?'LeadFora':ini?'LeadIniciante':'LeadPerfil',{faturamento:d.faturamento||'',objetivo:obj||''},{eventID:id+'_c'});if(!ini&&!fo)fbq('track','Lead',{content_name:'Sessão estratégica LB'},{eventID:id})}catch(e){}
-    enviar({pixelEventId:ini||fo?'':id,nome:d.nome,email:d.email,whatsapp:d.whatsapp,objetivo:obj,tipoNegocio:d.tipoNegocio,vendeMarketplace:d.vendeMarketplace,faturamento:d.faturamento,perfilForm:fo?'fora':ini?'iniciante':'perfil'}).catch(function(){});
+    try{fbq('trackCustom',fo?'LeadFora':ini?'LeadIniciante':'LeadPerfil',{faturamento:d.faturamento||'',objetivo:obj||''},{eventID:id+'_c'});fbq('track','Lead',{content_name:'Sessão estratégica LB'},{eventID:id})}catch(e){}
+    enviar({pixelEventId:id,nome:d.nome,email:d.email,whatsapp:d.whatsapp,objetivo:obj,tipoNegocio:d.tipoNegocio,vendeMarketplace:d.vendeMarketplace,faturamento:d.faturamento,perfilForm:fo?'fora':ini?'iniciante':'perfil'}).catch(function(){});
     if(fo&&/emprego/i.test(d.objetivo||'')){ir(11);return}
     if(ini||fo){ir(9);return}
     agenda()}
