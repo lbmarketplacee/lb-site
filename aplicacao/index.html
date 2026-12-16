@@ -16,6 +16,12 @@
 <link rel="icon" href="../img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<script>
+// 16/12/2026 (Lincoln): quem vem de um conjunto 100% em espanhol (utm_term = id do conjunto) ou com ?lang=es vai pro formulário em espanhol.
+// Conjunto novo em espanhol: pôr o id aqui (ou usar ?lang=es nos parâmetros de URL do anúncio).
+(function(){var ES=['120248527009570489'];var q=new URLSearchParams(location.search);
+if(q.get('lang')==='es'||ES.indexOf(q.get('utm_term')||'')>=0)location.replace('es/'+location.search);})();
+</script>
 <!-- Formulário próprio da LB (31/10/2026): substitui o Typebot (plano grátis fechou o bot). Mesmos campos e o mesmo webhook do CRM. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
